@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Pre-token protocols, ranked by implied launch value. A protocol <b>records no token</b> — never that it has none. An implied value is this radar's own estimate, not investment advice.</p>
+  </div>
+  <div class="meta" id="meta"></div>
+</header>
+<section class="stats" id="stats"></section>
+<nav class="controls">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="sort" aria-label="Sort">
+    <option value="implied">Sort: implied value ↓</option>
+    <option value="tvl">Sort: TVL ↓</option>
+    <option value="growth">Sort: 7-day change ↓</option>
+    <option value="age">Sort: oldest first</option>
+  </select>
+  <label class="chk"><input id="watch" type="checkbox"> Watchlist only</label>
+  <div class="tabs">
+    <button id="tab-board" class="tab on">Board</button>
+    <button id="tab-live" class="tab">Live tokens</button>
+  </div>
+</nav>
+<main>
+  <table id="board">
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+      <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+      <th class="num">Multiple</th><th class="num">Odds</th><th class="num">Implied value</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="count" id="count"></p>
+  <section id="detail" class="detail" hidden></section>
+  <section id="live" class="live" hidden></section>
+</main>
+<footer>
+  <p>Model <b>radar-7</b>: implied = TVL × category multiple (median mcap/TVL of token-bearing protocols in the same category) × growth × maturity × breadth × cohort launch odds (share of dated protocols in the same age bucket that already record a token). Fitted on the snapshot's own figures; no protocol name is special-cased.</p>
+  <p id="fit"></p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
